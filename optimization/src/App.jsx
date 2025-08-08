@@ -2,7 +2,10 @@ import { useCallback, useMemo, useState } from "react";
 import SearchInput from "./SearchInput";
 import ItemList from "./ItemList";
 import CounterButton from "./CounterButton";
+import withRenderTracker from "./hoc";
 import "./App.css";
+
+const TrackerList = withRenderTracker(ItemList, "ItemList");
 
 function App() {
   const [search, setSearch] = useState("");
@@ -25,7 +28,7 @@ function App() {
       <h1>Счётчик: {count}</h1>
       <SearchInput value={search} onSearch={handleSearch} />
       <CounterButton count={count} onIncrement={incrementCount} />
-      <ItemList itemsElement={itemsElement} search={search} />
+      <TrackerList itemsElement={itemsElement} search={search} />
     </div>
   );
 }
